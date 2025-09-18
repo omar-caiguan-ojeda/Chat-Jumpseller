@@ -51,6 +51,8 @@ Instrucciones:
       temperature: 0.7,
     });
 
+    // Temporary type assertion due to version mismatch between 'openai' and 'ai' libraries
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const stream = OpenAIStream(response as any);
     return new StreamingTextResponse(stream);
   } catch (error) {

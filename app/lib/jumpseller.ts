@@ -5,6 +5,20 @@ interface Product {
   description: string;
 }
 
+// Interfaz para los datos que vienen de la API de Jumpseller
+interface JumpsellerApiItem {
+  product?: {
+    id?: number;
+    name?: string;
+    price?: number;
+    description?: string;
+  };
+  id?: number;
+  name?: string;
+  price?: number;
+  description?: string;
+}
+
 export async function getJumpsellerProducts(): Promise<Product[]> {
   const { JUMPSELLER_API_LOGIN, JUMPSELLER_AUTH_TOKEN, JUMPSELLER_STORE_URL } = process.env;
 
@@ -45,7 +59,7 @@ export async function getJumpsellerProducts(): Promise<Product[]> {
       return [];
     }
 
-    return data.map((item: any) => {
+    return data.map((item: JumpsellerApiItem) => {
       const product = item.product || item;
       return {
         id: product.id || 0,
